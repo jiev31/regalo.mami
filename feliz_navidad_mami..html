@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi mami</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(180deg, #fdecea, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* TARJETA */
+.card {
+    background: white;
+    max-width: 760px;
+    padding: 45px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    text-align: center;
+    z-index: 2;
+}
+
+/* TEXTOS */
+h1 {
+    color: #c0392b;
+    font-size: 2.4em;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.1em;
+    color: #444;
+    line-height: 1.8;
+}
+
+/* BOTÓN */
+button {
+    margin-top: 20px;
+    padding: 14px 30px;
+    font-size: 1em;
+    border: none;
+    border-radius: 30px;
+    background: #c0392b;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* MENSAJE */
+#mensaje {
+    display: none;
+    margin-top: 25px;
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* SNOOPY */
+#snoopy {
+    width: 180px;
+    margin-top: 15px;
+    border-radius: 15px;
+}
+
+/* MINI CARTA */
+#minicarta {
+    margin-top: 20px;
+    padding: 18px;
+    background: #fdecea;
+    border-radius: 15px;
+    font-size: 1.05em;
+    color: #444;
+    display: none;
+    animation: aparecer 1.2s ease forwards;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* COPOS */
+.snow {
+    position: fixed;
+    top: -10px;
+    font-size: 18px;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); opacity: 0; }
+}
+
+/* CORAZONES */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* CONFETI */
+.confeti {
+    position: fixed;
+    top: -10px;
+    font-size: 18px;
+    animation: fall 4s linear forwards;
+    z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Para ti, mami 🤍</h1>
+
+    <p>
+        Este regalo está hecho con amor,
+        pensado solo para ti.
+    </p>
+
+    <p>
+        Gracias por ser mi hogar,
+        mi apoyo y mi abrazo seguro.
+    </p>
+
+    <button onclick="mostrar()">Presiona aquí 💖</button>
+
+    <div id="mensaje">
+        <p><strong>Te quiero muchísimo, mami</strong></p>
+        <p>Gracias por estar siempre conmigo 🤍</p>
+
+        <img id="snoopy"
+             src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"
+             alt="Snoopy">
+
+        <div id="minicarta">
+            Mami 🤍<br><br>
+            Gracias por cada abrazo,
+            por cada consejo y por tu paciencia infinita.
+            Todo lo bueno en mí empieza contigo.
+        </div>
+    </div>
+
+    <p style="text-align:right; margin-top:30px;">
+        Con amor,<br><strong>Pollito 🐣</strong>
+    </p>
+</div>
+
+<script>
+// BOTÓN
+function mostrar() {
+    document.getElementById("mensaje").style.display = "block";
+    document.getElementById("minicarta").style.display = "block";
+
+    for (let i = 0; i < 15; i++) crearCorazon();
+    for (let i = 0; i < 15; i++) crearConfeti();
+}
+
+// NIEVE
+setInterval(() => {
+    const s = document.createElement("div");
+    s.className = "snow";
+    s.innerHTML = "❄";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 6000);
+}, 400);
+
+// CORAZONES
+function crearCorazon() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+}
+
+// CONFETI
+function crearConfeti() {
+    const c = document.createElement("div");
+    c.className = "confeti";
+    c.innerHTML = ["🎉","✨","💫","🤍"][Math.floor(Math.random()*4)];
+    c.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+}
+</script>
+
+</body>
+</html>
